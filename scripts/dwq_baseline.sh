@@ -23,7 +23,7 @@ stage() {  # stage NAME OUTFILE command...
   echo "-- $name: running"
   local t0=$SECONDS
   "$@"
-  echo "{\"stage\":\"$name\",\"seconds\":$((SECONDS - t0))}" >> "$(dirname "$out")/timings.jsonl"
+  echo "{\"stage\":\"$name\",\"seconds\":$((SECONDS - t0))}" >> "$D/timings.jsonl"
 }
 
 for MODEL in "$@"; do
