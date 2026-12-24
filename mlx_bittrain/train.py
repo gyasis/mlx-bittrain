@@ -17,7 +17,7 @@ import mlx.nn as nn
 import mlx.optimizers as optim
 from mlx.utils import tree_flatten, tree_unflatten
 
-from . import ckpt
+from . import ckpt, memcap
 from .data import Batches, load_tokens, split
 
 RUN_KEYS = ("model", "data", "lora_rank", "lora_scale", "lora_layers", "lr", "warmup", "batch",
@@ -109,6 +109,7 @@ def evaluate(model, val: Batches) -> float:
 
 def main(argv=None) -> int:
     a = parse(argv)
+    memcap.apply()
     mx.set_default_device(mx.cpu if a.device == "cpu" else mx.gpu)
     run = Run(a.rundir)
     cfg = config_of(a)

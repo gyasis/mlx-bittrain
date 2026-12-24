@@ -27,6 +27,7 @@ A run directory holds `status.json` (live progress), `metrics.jsonl` (loss per s
 - `train.py` does one run and can always resume. It saves a checkpoint and stops cleanly on `SIGTERM`.
 - `supervisor.py` owns the schedule: the night window, memory admission and an event log. On macOS it runs under `launchd`.
 - Memory admission is a plugin. The default checks free memory on the Mac. If you run a local memory governor, write an adapter for it. Adapters stay outside the core.
+- Memory cap: set `MLX_BITTRAIN_MEM_GB` and every MLX step (`train`, `ppl`, and `mlx_lm` commands run through `python -m mlx_bittrain.memcap -m mlx_lm ...`) stays under it. MLX's buffer cache is held small, and a process that passes the cap stops with exit code 70.
 
 ## Planned layout
 

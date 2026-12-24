@@ -32,9 +32,9 @@ for MODEL in "$@"; do
   mkdir -p "$D"
   echo "== $MODEL"
   stage ppl-full "$D/ppl-full.json" sh -c "$PY -m mlx_bittrain.ppl --model '$MODEL' --text $TEXT > '$D/ppl-full.json.tmp' && mv '$D/ppl-full.json.tmp' '$D/ppl-full.json'"
-  stage rtn "$D/rtn$BITS/config.json" $PY -m mlx_lm convert --hf-path "$MODEL" --mlx-path "$D/rtn$BITS" -q --q-bits "$BITS" --q-group-size "$GROUP"
+  stage rtn "$D/rtn$BITS/config.json" $PY -m mlx_bittrain.memcap -m mlx_lm convert --hf-path "$MODEL" --mlx-path "$D/rtn$BITS" -q --q-bits "$BITS" --q-group-size "$GROUP"
   stage ppl-rtn "$D/ppl-rtn.json" sh -c "$PY -m mlx_bittrain.ppl --model '$D/rtn$BITS' --text $TEXT > '$D/ppl-rtn.json.tmp' && mv '$D/ppl-rtn.json.tmp' '$D/ppl-rtn.json'"
-  stage dwq "$D/dwq$BITS/config.json" $PY -m mlx_lm dwq --model "$MODEL" --mlx-path "$D/dwq$BITS" --bits "$BITS" --group-size "$GROUP" \
+  stage dwq "$D/dwq$BITS/config.json" $PY -m mlx_bittrain.memcap -m mlx_lm dwq --model "$MODEL" --mlx-path "$D/dwq$BITS" --bits "$BITS" --group-size "$GROUP" \
     --num-samples "$DWQ_SAMPLES" --max-seq-length "$DWQ_SEQ" --grad-checkpoint
   stage ppl-dwq "$D/ppl-dwq.json" sh -c "$PY -m mlx_bittrain.ppl --model '$D/dwq$BITS' --text $TEXT > '$D/ppl-dwq.json.tmp' && mv '$D/ppl-dwq.json.tmp' '$D/ppl-dwq.json'"
 done

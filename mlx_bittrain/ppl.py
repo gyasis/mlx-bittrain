@@ -12,6 +12,8 @@ from pathlib import Path
 import mlx.core as mx
 import mlx.nn as nn
 
+from . import memcap
+
 
 def chunks(path: Path, tokenizer, seq_len: int, max_chunks: int) -> mx.array:
     ids = tokenizer.encode(path.read_text())
@@ -34,6 +36,7 @@ def perplexity(model, data: mx.array, batch: int) -> tuple[float, int]:
 
 
 def main(argv=None) -> int:
+    memcap.apply()
     p = argparse.ArgumentParser(prog="mlx_bittrain.ppl", description=__doc__)
     p.add_argument("--model", required=True)
     p.add_argument("--text", required=True, type=Path, help="plain-text file to score")
